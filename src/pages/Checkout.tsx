@@ -6,6 +6,7 @@ import { clearCart } from '../reducer/cartSlice'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { useTranslation } from 'react-i18next'
+import { adminProductApi } from '../api/adminApi'
 
 const Checkout = () => {
   const navigate = useNavigate()
@@ -46,12 +47,26 @@ const Checkout = () => {
       phone: Yup.string().required(t('auth.phone_required', 'Phone number is required')),
       email: Yup.string().email(t('auth.email_invalid', 'Invalid email address')).required(t('auth.email_required2', 'Email address is required'))
     }),
-    onSubmit: (values) => {
-      // Here you would normally send the order data + payment method to your backend
-      console.log('Order Data:', values, 'Payment Method:', paymentMethod)
-      alert("Order Placed Successfully!")
-      dispatch(clearCart())
-      navigate('/')
+    onSubmit: async (values) => {
+      try {
+        // Delete all purchased products from inventory
+        for (const item of items) {
+          try {
+            await adminProductApi.remove(Number(item.id))
+          } catch (error) {
+            console.error(`Failed to delete product ${item.id}:`, error)
+          }
+        }
+
+        // Here you would normally send the order data + payment method to your backend
+        console.log('Order Data:', values, 'Payment Method:', paymentMethod)
+        alert("Order Placed Successfully! Products deleted from inventory.")
+        dispatch(clearCart())
+        navigate('/')
+      } catch (error) {
+        console.error('Checkout error:', error)
+        alert("Error processing order. Please try again.")
+      }
     }
   })
 

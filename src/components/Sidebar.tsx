@@ -19,10 +19,10 @@ const Sidebar = () => {
 
   if (isLoading) {
     return (
-      <div className="w-[220px] flex-shrink-0 pr-6 border-r border-gray-200">
+      <div className="hidden lg:block w-[220px] flex-shrink-0 pr-6">
         <div className="flex flex-col gap-2 pt-2">
           {[...Array(7)].map((_, i) => (
-            <div key={i} className="h-12 bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" style={{ width: `${70 + Math.random() * 30}%` }} />
+            <div key={i} className="h-10 bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" style={{ width: `${70 + (i % 3) * 10}%` }} />
           ))}
         </div>
       </div>
@@ -30,8 +30,8 @@ const Sidebar = () => {
   }
 
   return (
-    <aside className="w-[220px] flex-shrink-0 pr-6 border-r border-gray-200">
-      <ul className="flex flex-col gap-2">
+    <aside className="hidden lg:block w-[220px] flex-shrink-0 pr-6">
+      <ul className="flex flex-col gap-1">
         {categories.map((cat) => (
           <li key={cat.id}>
             <button
@@ -39,16 +39,16 @@ const Sidebar = () => {
                 setSelected(cat.categoryName)
                 navigate('/products', { state: { category: cat.categoryName } })
               }}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-[16px] font-medium transition-all duration-300 group
+              className={`w-full flex items-center justify-between px-4 py-2.5 rounded-lg text-[15px] font-medium transition-all duration-200
                 ${selected === cat.categoryName
-                  ? 'text-white bg-[#db4444] shadow-lg shadow-red-500/30 scale-[1.02]'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-[#db4444] dark:hover:text-[#db4444] hover:bg-red-50 dark:hover:bg-red-500/10 hover:scale-[1.02]'
+                  ? 'text-[#db4444] bg-red-50 dark:bg-red-500/10'
+                  : 'text-gray-700 dark:text-gray-300 hover:text-[#db4444] dark:hover:text-[#db4444] hover:bg-gray-50 dark:hover:bg-gray-800'
                 }`}
             >
               <span>{t(`categories.${cat.categoryName}`, cat.categoryName)}</span>
               <ChevronRight
-                size={18}
-                className={`transition-all duration-300 ${selected === cat.categoryName ? 'opacity-100 text-white translate-x-1' : 'opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#db4444]'}`}
+                size={16}
+                className={`transition-all duration-200 ${selected === cat.categoryName ? 'opacity-100 text-[#db4444]' : 'opacity-0 group-hover:opacity-100 group-hover:text-[#db4444]'}`}
               />
             </button>
           </li>

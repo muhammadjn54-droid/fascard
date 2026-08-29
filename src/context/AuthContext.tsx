@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { getToken, saveToken } from '../utils/token';
 
 interface AuthContextType {
@@ -10,14 +10,10 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-
-  useEffect(() => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     const token = getToken();
-    if (token && token !== "undefined" && token !== "null") {
-      setIsAuthenticated(true);
-    }
-  }, []);
+    return !!(token && token !== "undefined" && token !== "null");
+  });
 
   const login = (token: string) => {
     if (token && token !== "undefined" && token !== "null") {

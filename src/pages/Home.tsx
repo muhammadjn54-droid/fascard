@@ -42,47 +42,46 @@ const Home = () => {
 
   return (
     <>
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
+    <div className="container mx-auto px-4 py-4 md:py-8 max-w-6xl">
       <div className="flex gap-8">
 
-        {/* Sidebar */}
+        {/* Sidebar - hidden on mobile */}
         <Sidebar />
 
         {/* Main Content */}
-        <main className="flex-1 pt-8 pb-8 pl-8 overflow-hidden">
+        <main className="flex-1 pt-4 md:pt-8 pb-4 md:pb-8 lg:pl-8 overflow-hidden">
           <Swiper
             modules={[Pagination, Autoplay]}
             pagination={{ clickable: true }}
             autoplay={{ delay: 5000, disableOnInteraction: false }}
             loop={true}
-            className="w-full h-full bg-black rounded-sm"
+            className="w-full bg-black rounded-lg md:rounded-sm"
           >
             {slides.map((slide) => (
               <SwiperSlide key={slide.id}>
-                <div className="flex items-center justify-between h-[344px] px-16 text-white">
-                  <div className="flex flex-col gap-5 max-w-sm">
-                    <div className="flex items-center gap-4">
+                <div className="flex items-center justify-between h-[200px] sm:h-[260px] md:h-[344px] px-4 sm:px-8 lg:px-16 text-white">
+                  <div className="flex flex-col gap-2 sm:gap-4 max-w-[160px] sm:max-w-xs lg:max-w-sm z-10">
+                    <div className="flex items-center gap-2 sm:gap-3">
                       <AppleLogo />
-                      <span className="text-sm font-medium">{slide.series}</span>
+                      <span className="text-xs sm:text-sm font-medium">{slide.series}</span>
                     </div>
-                    <h2 className="text-5xl font-semibold leading-tight tracking-wide">
+                    <h2 className="text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight tracking-wide">
                       {slide.title.split(' ').map((word: string, i: number) => (
                         <span key={i}>
                           {word} {i === 3 ? <br /> : ''}
                         </span>
                       ))}
                     </h2>
-                    <a href="#" className="flex items-center gap-2 mt-4 hover:underline underline-offset-8 decoration-gray-400 w-fit">
-                      <span className="text-base font-medium">{t('home.shop_now', 'Shop Now')}</span>
-                      <ArrowRight size={20} />
+                    <a href="#" className="flex items-center gap-1.5 sm:gap-2 mt-2 sm:mt-4 border-b border-gray-400 pb-1 hover:border-white transition-colors w-fit">
+                      <span className="text-sm sm:text-base font-medium">{t('home.shop_now', 'Shop Now')}</span>
+                      <ArrowRight size={16} />
                     </a>
                   </div>
-                  <div className="relative h-full flex items-center justify-end">
-                    
+                  <div className="relative h-full flex items-center justify-end flex-shrink-0">
                     <img 
                       src={slide.image} 
                       alt={slide.series} 
-                      className="object-contain h-[300px] w-auto max-w-md opacity-90"
+                      className="object-contain h-[140px] sm:h-[200px] lg:h-[320px] w-auto drop-shadow-2xl"
                     />
                   </div>
                 </div>

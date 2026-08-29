@@ -1,25 +1,121 @@
-import { lazy, Suspense } from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Layout from './pages/Layout'
-import PageLoader from './components/PageLoader'
-import { AuthProvider } from './context/AuthContext'
-import ProtectedRoute from './components/ProtectedRoute'
-import { ThemeProvider } from './components/ThemeProvider'
+import { lazy, Suspense } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Layout from "./pages/Layout";
+import PageLoader from "./components/PageLoader";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./components/AdminRoute";
+import PublicOnlyRoute from "./components/PublicOnlyRoute";
+import { ThemeProvider } from "./components/ThemeProvider";
 
-const Home = lazy(() => import('./pages/Home'))
-const About = lazy(() => import('./pages/About'))
-const Contact = lazy(() => import('./pages/Contact'))
-const SignUp = lazy(() => import('./pages/SignUp'))
-const Login = lazy(() => import('./pages/Login'))
-const Details = lazy(() => import('./pages/Details'))
-const Cart = lazy(() => import('./pages/Cart'))
-const Wishlist = lazy(() => import('./pages/Wishlist'))
-const Checkout = lazy(() => import('./pages/Checkout'))
-const Products = lazy(() => import('./pages/Products'))
-const Account = lazy(() => import('./pages/Account'))
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const SignUp = lazy(() => import("./pages/SignUp"));
+const Login = lazy(() => import("./pages/Login"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminRoleAssignment = lazy(() => import("./pages/AdminRoleAssignment"));
+const AdminLayout = lazy(() => import("./pages/AdminLayout"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminProducts = lazy(() => import("./pages/AdminProducts"));
+const AdminBrands = lazy(() => import("./pages/AdminBrands"));
+const AdminCategories = lazy(() => import("./pages/AdminCategories"));
+const AdminColors = lazy(() => import("./pages/AdminColors"));
+const AdminUsers = lazy(() => import("./pages/AdminUsers"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Details = lazy(() => import("./pages/Details"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const Products = lazy(() => import("./pages/Products"));
+const Account = lazy(() => import("./pages/Account"));
 
 function App() {
   const router = createBrowserRouter([
+    {
+      path: "/admin-login",
+      element: (
+        <Suspense fallback={<PageLoader />}>
+          <AdminLogin />
+        </Suspense>
+      ),
+    },
+    {
+      path: "/admin/login",
+      element: (
+        <Suspense fallback={<PageLoader />}>
+          <AdminLogin />
+        </Suspense>
+      ),
+    },
+    {
+      path: "/assign-admin",
+      element: (
+        <Suspense fallback={<PageLoader />}>
+          <AdminRoleAssignment />
+        </Suspense>
+      ),
+    },
+    {
+      path: "/admin",
+      element: (
+        <Suspense fallback={<PageLoader />}>
+          <AdminRoute>
+            <AdminLayout />
+          </AdminRoute>
+        </Suspense>
+      ),
+      children: [
+        {
+          index: true,
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AdminDashboard />
+            </Suspense>
+          ),
+        },
+        {
+          path: "products",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AdminProducts />
+            </Suspense>
+          ),
+        },
+        {
+          path: "brands",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AdminBrands />
+            </Suspense>
+          ),
+        },
+        {
+          path: "categories",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AdminCategories />
+            </Suspense>
+          ),
+        },
+        {
+          path: "colors",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AdminColors />
+            </Suspense>
+          ),
+        },
+        {
+          path: "users",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AdminUsers />
+            </Suspense>
+          ),
+        },
+      ],
+    },
     {
       path: "/",
       element: <Layout />,
@@ -30,23 +126,28 @@ function App() {
             <Suspense fallback={<PageLoader />}>
               <Home />
             </Suspense>
-          )
+          ),
         },
         {
-          path: "signup",
-          element: (
-            <Suspense fallback={<PageLoader />}>
-              <SignUp />
-            </Suspense>
-          )
-        },
-        {
-          path: "login",
-          element: (
-            <Suspense fallback={<PageLoader />}>
-              <Login />
-            </Suspense>
-          )
+          element: <PublicOnlyRoute />,
+          children: [
+            {
+              path: "signup",
+              element: (
+                <Suspense fallback={<PageLoader />}>
+                  <SignUp />
+                </Suspense>
+              ),
+            },
+            {
+              path: "login",
+              element: (
+                <Suspense fallback={<PageLoader />}>
+                  <Login />
+                </Suspense>
+              ),
+            },
+          ],
         },
         {
           element: <ProtectedRoute />,
@@ -57,7 +158,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <About />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "contact",
@@ -65,7 +166,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Contact />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "details/:id",
@@ -73,7 +174,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Details />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "products",
@@ -81,7 +182,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Products />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "cart",
@@ -89,7 +190,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Cart />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "wishlist",
@@ -97,7 +198,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Wishlist />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "checkout",
@@ -105,7 +206,7 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Checkout />
                 </Suspense>
-              )
+              ),
             },
             {
               path: "account",
@@ -113,13 +214,21 @@ function App() {
                 <Suspense fallback={<PageLoader />}>
                   <Account />
                 </Suspense>
-              )
-            }
-          ]
-        }
-      ]
-    }
-  ])
+              ),
+            },
+          ],
+        },
+        {
+          path: "*",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <NotFound />
+            </Suspense>
+          ),
+        },
+      ],
+    },
+  ]);
 
   return (
     <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
@@ -127,7 +236,7 @@ function App() {
         <RouterProvider router={router} />
       </AuthProvider>
     </ThemeProvider>
-  )
+  );
 }
 
-export default App
+export default App;
