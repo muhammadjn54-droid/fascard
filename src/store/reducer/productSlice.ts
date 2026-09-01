@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getProducts } from "../api/ProductApi";
-import type { Product } from "../types/api";
+import { getProducts } from "../../api/ProductApi";
+import type { Product } from "../../types/api";
 
 interface BrandItem {
   id: number;

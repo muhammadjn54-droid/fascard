@@ -8,13 +8,13 @@ import AdminRoute from "./components/AdminRoute";
 import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import { ThemeProvider } from "./components/ThemeProvider";
 
-const Home = lazy(() => import("./pages/Home"));
+const Home = lazy(() => import("./pages/home/Home"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
-const SignUp = lazy(() => import("./pages/SignUp"));
-const Login = lazy(() => import("./pages/Login"));
-const AdminLogin = lazy(() => import("./pages/AdminLogin"));
-const AdminRoleAssignment = lazy(() => import("./pages/AdminRoleAssignment"));
+const SignUp = lazy(() => import("./pages/auth/SignUp"));
+const Login = lazy(() => import("./pages/auth/Login"));
+const AdminLogin = lazy(() => import("./pages/auth/AdminLogin"));
+const AdminRoleAssignment = lazy(() => import("./pages/auth/AdminRoleAssignment"));
 const AdminLayout = lazy(() => import("./pages/AdminLayout"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminProducts = lazy(() => import("./pages/AdminProducts"));
@@ -23,12 +23,12 @@ const AdminCategories = lazy(() => import("./pages/AdminCategories"));
 const AdminColors = lazy(() => import("./pages/AdminColors"));
 const AdminUsers = lazy(() => import("./pages/AdminUsers"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-const Details = lazy(() => import("./pages/Details"));
-const Cart = lazy(() => import("./pages/Cart"));
-const Wishlist = lazy(() => import("./pages/Wishlist"));
-const Checkout = lazy(() => import("./pages/Checkout"));
-const Products = lazy(() => import("./pages/Products"));
-const Account = lazy(() => import("./pages/Account"));
+const Details = lazy(() => import("./pages/product/Details"));
+const Cart = lazy(() => import("./pages/cart/Cart"));
+const Wishlist = lazy(() => import("./pages/wishlist/Wishlist"));
+const Checkout = lazy(() => import("./pages/checkout/Checkout"));
+const Products = lazy(() => import("./pages/product/Products"));
+const Account = lazy(() => import("./pages/profile/Account"));
 
 function App() {
   const router = createBrowserRouter([

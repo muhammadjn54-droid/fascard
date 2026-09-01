@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import type { RootState, AppDispatch } from '../store/store'
-import { clearCart } from '../reducer/cartSlice'
+import type { RootState, AppDispatch } from '../../store/store'
+import { clearCart } from '../../store/reducer/cartSlice'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { useTranslation } from 'react-i18next'
-import { adminProductApi } from '../api/adminApi'
+import { adminProductApi } from '../../api/adminApi'
 
 const Checkout = () => {
   const navigate = useNavigate()

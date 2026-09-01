@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import type { RootState, AppDispatch } from "../store/store";
-import { getProducts } from "../api/ProductApi";
-import { addToCart } from "../reducer/cartSlice";
-import { toggleWishlist } from "../reducer/wishlistSlice";
-import { useAuth } from "../context/AuthContext";
+import type { RootState, AppDispatch } from "../../store/store";
+import { getProducts } from "../../api/ProductApi";
+import { addToCart } from "../../store/reducer/cartSlice";
+import { toggleWishlist } from "../../store/reducer/wishlistSlice";
+import { useAuth } from "../../context/AuthContext";
 import { Star, Heart, Truck, RefreshCcw, Minus, Plus, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Product } from "../types/api";
-import Image360 from "../components/Image360";
-import { useToast } from "../context/ToastContext";
+import type { Product } from "../../types/api";
+import Image360 from "../../components/Image360";
+import { useToast } from "../../context/ToastContext";
 
-import { getImageUrl } from "../utils/imageHelper";
+import { getImageUrl } from "../../utils/imageHelper";
 const Details = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();

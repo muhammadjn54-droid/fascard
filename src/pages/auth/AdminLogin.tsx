@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { Button } from "../components/ui/button";
-import { useAuth } from "../context/AuthContext";
-import { axiosRequest, getRolesFromToken, removeToken } from "../utils/token";
+import { Button } from "../../components/ui/button";
+import { useAuth } from "../../context/AuthContext";
+import { axiosRequest, getRolesFromToken, removeToken } from "../../utils/token";
 
 const AdminLogin = () => {
   const navigate = useNavigate();

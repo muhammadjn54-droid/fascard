@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { adminUserApi, apiErrorMessage } from '../api/adminApi'
-import { useToast } from '../context/ToastContext'
+import { adminUserApi, apiErrorMessage } from '../../api/adminApi'
+import { useToast } from '../../context/ToastContext'
 
 const AdminRoleAssignment = () => {
   const { showToast } = useToast()

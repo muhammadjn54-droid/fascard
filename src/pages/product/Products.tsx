@@ -1,15 +1,15 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import type { RootState, AppDispatch } from "../store/store";
-import { getProducts } from "../api/ProductApi";
-import { getCategories } from "../api/CategoryApi";
-import { axiosRequest } from "../utils/token";
+import type { RootState, AppDispatch } from "../../store/store";
+import { getProducts } from "../../api/ProductApi";
+import { getCategories } from "../../api/CategoryApi";
+import { axiosRequest } from "../../utils/token";
 import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import ProductCard from "../components/ProductCard";
-import ProductSidebar from "../components/ProductSidebar";
-import type { Product } from "../types/api";
+import ProductCard from "../../components/ProductCard";
+import ProductSidebar from "../../components/ProductSidebar";
+import type { Product } from "../../types/api";
 
 const MOCK_FEATURES = [
   "Metallic",

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { axiosRequest, getUserIdFromToken } from '../utils/token'
-import type { UserProfile } from '../types/api'
-import { useToast } from '../context/ToastContext'
+import { axiosRequest, getUserIdFromToken } from '../../utils/token'
+import type { UserProfile } from '../../types/api'
+import { useToast } from '../../context/ToastContext'
 
 type TabKey = 'profile' | 'address' | 'payment' | 'orders' | 'returns' | 'cancellations'
 
@@ -359,6 +359,10 @@ const Account = () => {
 
             <div className="flex flex-col gap-3">
               <Link to="/wishlist" className="font-semibold text-base text-black dark:text-white cursor-pointer hover:text-[#db4444] dark:hover:text-[#db4444] transition-colors">{t('account.my_wishlist', 'My WishList')}</Link>
+            </div>
+
+            <div className="flex flex-col gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+              <Link to="/admin-login" className="font-semibold text-base text-[#db4444] cursor-pointer hover:text-red-600 dark:hover:text-red-400 transition-colors">{t('account.go_to_admin', 'Go to Admin')}</Link>
             </div>
           </div>
         </aside>

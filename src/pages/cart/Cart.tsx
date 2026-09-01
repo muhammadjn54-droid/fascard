@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import type { RootState, AppDispatch } from '../store/store'
-import { removeFromCart, updateQuantity, clearCart } from '../reducer/cartSlice'
-import { cartApi } from '../api/CartApi'
-import { useAuth } from '../context/AuthContext'
+import type { RootState, AppDispatch } from '../../store/store'
+import { removeFromCart, updateQuantity, clearCart } from '../../store/reducer/cartSlice'
+import { cartApi } from '../../api/CartApi'
+import { useAuth } from '../../context/AuthContext'
 import { Minus, Plus, X, ShoppingBag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getImageUrl } from '../utils/imageHelper'
+import { getImageUrl } from '../../utils/imageHelper'
 
 const Cart = () => {
   const dispatch = useDispatch<AppDispatch>()

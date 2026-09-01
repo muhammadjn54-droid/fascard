@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getCategories } from "../api/CategoryApi";
+import { getCategories } from "../../api/CategoryApi";
 
 interface Category {
   id: number;

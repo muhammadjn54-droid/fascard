@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { Button } from "../components/ui/button";
-import { axiosRequest, saveToken } from "../utils/token";
-import { useAuth } from "../context/AuthContext";
+import { Button } from "../../components/ui/button";
+import { axiosRequest, saveToken } from "../../utils/token";
+import { useAuth } from "../../context/AuthContext";
 import { useTranslation } from "react-i18next";
 
 const Login = () => {

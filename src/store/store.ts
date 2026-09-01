@@ -1,8 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
-import productReducer from "../reducer/productSlice";
-import categoryReducer from "../reducer/categorySlice";
-import cartReducer from "../reducer/cartSlice";
-import wishlistReducer from "../reducer/wishlistSlice";
+import productReducer from "./reducer/productSlice";
+import categoryReducer from "./reducer/categorySlice";
+import cartReducer from "./reducer/cartSlice";
+import wishlistReducer from "./reducer/wishlistSlice";
 
 export const store = configureStore({
   reducer: {

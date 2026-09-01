@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
-import type { RootState, AppDispatch } from '../store/store'
-import { toggleWishlist } from '../reducer/wishlistSlice'
-import { addToCart } from '../reducer/cartSlice'
+import type { RootState, AppDispatch } from '../../store/store'
+import { toggleWishlist } from '../../store/reducer/wishlistSlice'
+import { addToCart } from '../../store/reducer/cartSlice'
 import { ShoppingCart, Trash2, Eye, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { getImageUrl } from '../utils/imageHelper'
+import { getImageUrl } from '../../utils/imageHelper'
 const Wishlist = () => {
   const dispatch = useDispatch<AppDispatch>()
   const navigate = useNavigate()
